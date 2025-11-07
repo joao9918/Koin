@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Koin – Finance Tracker | Relatórios</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="shortcut icon" href="Gemini_Generated_Image_j8b22zj8b22zj8b2-removebg-preview (1).png"
+    type="image/x-icon" />
+  <style>
+    :root {
+      --bg-general: #F8F6F4;
+      --color-primary: #001742;
+      --color-secondary: #496BA4;
+      --text-secondary: #13213B;
+      --text-strong: #000000;
+    }
+
+    body {
+      background-color: var(--bg-general);
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-strong);
+      margin: 0;
+      padding-top: 110px;
+    }
+
+    /* Navbar fixa superior */
+    .navbar {
+      background-color: var(--color-primary);
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+      padding: 0.65rem 1rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1050;
+    }
+
+    .navbar-brand {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      user-select: none;
+      min-width: 85px;
+      line-height: 1;
+    }
+
+    .navbar-brand .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--color-secondary);
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      letter-spacing: -1px;
+      font-family: monospace, sans-serif;
+      margin-bottom: 3px;
+      user-select: none;
+      box-shadow: 0 0 6px rgb(0 0 0 / 0.25);
+    }
+
+    .logo-icon img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .navbar-brand .logo-text {
+      font-size: 1.1rem;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .navbar-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      gap: 1.6rem;
+      user-select: none;
+    }
+
+    .navbar-center a {
+      color: var(--color-secondary);
+      font-weight: 500;
+      font-size: 1rem;
+      padding-bottom: 8px;
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.3s;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .navbar-center a.active,
+    .navbar-center a:hover {
+      color: white;
+      border-bottom-color: white;
+    }
+
+    .navbar-icons {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    .navbar-icons button {
+      background: none;
+      border: none;
+      color: var(--color-secondary);
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: color 0.25s;
+      user-select: none;
+    }
+
+    .navbar-icons button:hover {
+      color: white;
+    }
+
+    .navbar-toggler {
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      user-select: none;
+    }
+
+    /* Conteúdo principal */
+    main.container {
+      max-width: 960px;
+      margin: 2rem auto 4rem;
+      padding: 0 15px;
+    }
+
+    main h1 {
+      font-weight: 700;
+      font-size: 2.8rem;
+      color: var(--text-strong);
+      margin-bottom: 0.2rem;
+      user-select: none;
+    }
+
+    main p.subtitle {
+      font-weight: 400;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      user-select: none;
+      margin-top: 0;
+      margin-bottom: 2rem;
+    }
+
+    /* Cards principais resumo */
+    .cards-row {
+      display: flex;
+      gap: 1.5rem;
+      margin-bottom: 2.5rem;
+      flex-wrap: wrap;
+      justify-content: space-between;
+    }
+
+    .card-report {
+      background: white;
+      flex: 1 1 30%;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgb(0 0 0 / 0.05);
+      padding: 1.8rem 1.6rem;
+      user-select: none;
+      transition: box-shadow 0.3s;
+      cursor: default;
+    }
+
+    .card-report:hover {
+      box-shadow: 0 10px 20px rgb(0 0 0 / 0.12);
+    }
+
+    .card-report .title {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--color-secondary);
+      margin-bottom: 0.5rem;
+    }
+
+    .card-report .value {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--text-strong);
+    }
+
+    /* Container gráfico */
+    .card-chart {
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgb(0 0 0 / 0.05);
+      border: none;
+      background: white;
+      user-select: none;
+      padding: 1rem 1rem 1.5rem;
+      margin-bottom: 3rem;
+    }
+
+    .card-chart h5 {
+      font-weight: 600;
+      color: var(--color-secondary);
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+
+    /* Relatório semanal */
+    .relatorio-semanal {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgb(0 0 0 / 0.05);
+      padding: 1.6rem 1.6rem;
+      user-select: none;
+      margin-bottom: 3rem;
+    }
+
+    .relatorio-semanal h5 {
+      font-weight: 600;
+      color: var(--color-secondary);
+      margin-bottom: 1rem;
+      user-select: none;
+    }
+
+    /* Responsividade */
+    @media (max-width: 991.98px) {
+      .navbar-center {
+        position: static;
+        transform: none;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 0.3rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .navbar-icons {
+        flex: 1 1 100%;
+        justify-content: center;
+        margin-top: 0.2rem;
+        gap: 1.2rem;
+      }
+
+      .navbar-brand {
+        flex-direction: row;
+        gap: 10px;
+        align-items: center;
+        min-width: auto;
+      }
+
+      .navbar-brand .logo-subtitle {
+        display: none;
+      }
+
+      .cards-row {
+        flex-direction: column;
+      }
+
+      .card-report {
+        flex: 1 1 100%;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      main h1 {
+        font-size: 2rem;
+      }
+
+      main p.subtitle {
+        font-size: 1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container position-relative">
+      <!-- Logo -->
+      <a href="dashboard.html" class="navbar-brand">
+        <img class="logo-icon" src="Gemini_Generated_Image_j8b22zj8b22zj8b2-removebg-preview (1).png"
+          alt="Logotipo Koin" />
+        <div>
+          <div class="logo-text">Koin</div>
+        </div>
+      </a>
+
+      <!-- Toggler mobil -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+        aria-controls="navbarCollapse" aria-expanded="false" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu e Ícones -->
+      <div class="collapse navbar-collapse justify-content-center" id="navbarCollapse">
+        <!-- Menu centralizado -->
+        <div class="navbar-center">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="transacao.html">Transações</a>
+          <a href="#" class="active" aria-current="page">Relatórios</a>
+        </div>
+        <!-- Ícones à direita -->
+        <div class="navbar-icons ms-auto">
+          <button aria-label="Notificações" title="Notificações" type="button" data-bs-toggle="modal"
+            data-bs-target="#modalNotificacoes">
+            <i class="bi bi-bell-fill"></i>
+          </button>
+          <button aria-label="Configurações" title="Configurações" type="button">
+            <a href="configuracao.html">
+              <i class="bi bi-gear-fill"></i>
+            </a>
+          </button>
+          <button aria-label="Perfil" title="Perfil" type="button">
+            <a href="perifl.html">
+              <i class="bi bi-person-circle"></i>
+            </a>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Conteúdo principal Relatórios -->
+  <main class="container">
+    <h1>Relatórios</h1>
+    <p class="subtitle">Análise completa dos seus dados financeiros para melhor controle e planejamento.</p>
+
+    <!-- Cards resumo -->
+    <div class="cards-row" role="region" aria-label="Resumo financeiro">
+      <section class="card-report" tabindex="0">
+        <div class="title">Receita Total</div>
+        <div class="value">R$ 24.150,00</div>
+      </section>
+      <section class="card-report" tabindex="0">
+        <div class="title">Despesa Total</div>
+        <div class="value">R$ 9.870,00</div>
+      </section>
+      <section class="card-report" tabindex="0">
+        <div class="title">Saldo Atual</div>
+        <div class="value">R$ 14.280,00</div>
+      </section>
+    </div>
+
+    <!-- Gráfico de receitas e despesas mensais -->
+    <div class="card-chart" role="region" aria-label="Gráfico mensal de receitas e despesas">
+      <h5>Receitas e Despesas Mensais</h5>
+      <canvas id="mensalChart" style="max-height: 320px;"></canvas>
+    </div>
+
+    <!-- Gráfico de despesas por categoria -->
+    <div class="card-chart" role="region" aria-label="Gráfico de despesas por categoria">
+      <h5>Despesas por Categoria</h5>
+      <canvas id="categoriaChart" style="max-height: 320px;"></canvas>
+    </div>
+
+    <!-- Relatório semanal simples -->
+    <section class="relatorio-semanal" tabindex="0" aria-label="Relatório semanal de gastos">
+      <h5>Relatório Semanal</h5>
+      <ul>
+        <li>Semana 1: R$ 2.345,00</li>
+        <li>Semana 2: R$ 2.700,00</li>
+        <li>Semana 3: R$ 2.120,00</li>
+        <li>Semana 4: R$ 3.150,00</li>
+      </ul>
+    </section>
+  </main>
+
+  <!-- Modal Notificações -->
+  <div class="modal fade" id="modalNotificacoes" tabindex="-1" aria-labelledby="modalNotificacoesLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalNotificacoesLabel">Notificações</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item"><i class="bi bi-bell me-2" style="color: var(--color-primary);"></i> Nova
+              transação adicionada com sucesso.</li>
+            <li class="list-group-item"><i class="bi bi-bell me-2" style="color: var(--color-primary);"></i> Seu saldo
+              foi atualizado.</li>
+            <li class="list-group-item"><i class="bi bi-bell me-2" style="color: var(--color-primary);"></i> Atualização
+              de segurança concluída.</li>
+            <li class="list-group-item"><i class="bi bi-bell me-2" style="color: var(--color-primary);"></i> Lembrete:
+              revise suas metas mensais.</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+  <script>
+    // Gráfico de receitas e despesas mensais - barras
+    const ctxMensal = document.getElementById('mensalChart').getContext('2d');
+    const mensalChart = new Chart(ctxMensal, {
+      type: 'bar',
+      data: {
+        labels: ['Jan', 'Fev', 'Mar', 'Abr', 'Mai', 'Jun', 'Jul', 'Ago', 'Set', 'Out', 'Nov', 'Dez'],
+        datasets: [
+          {
+            label: 'Receitas',
+            data: [2000, 2200, 2500, 2300, 2400, 2600, 2700, 2900, 2800, 3000, 3100, 3200],
+            backgroundColor: 'rgba(73,107,164, 0.85)',
+            borderRadius: 5,
+          },
+          {
+            label: 'Despesas',
+            data: [1000, 1100, 900, 1200, 1150, 1000, 950, 1000, 1050, 900, 850, 900],
+            backgroundColor: 'rgba(230,57,70, 0.85)',
+            borderRadius: 5,
+          }
+        ]
+      },
+      options: {
+        responsive: true,
+        scales: {
+          x: {
+            grid: { display: false },
+            ticks: { color: 'var(--color-secondary)', font: { family: 'Poppins', weight: '500' } }
+          },
+          y: {
+            beginAtZero: true,
+            ticks: { color: 'var(--text-secondary)', font: { family: 'Poppins' } }
+          }
+        },
+        plugins: {
+          legend: {
+            labels: {
+              color: 'var(--color-secondary)',
+              font: { family: "Poppins", weight: "600" }
+            }
+          },
+          tooltip: {
+            backgroundColor: 'var(--color-primary)',
+            titleColor: '#fff',
+            bodyColor: '#fff',
+            bodyFont: { family: 'Poppins', size: 13 }
+          }
+        }
+      }
+    });
+
+    // Gráfico de despesas por categoria - doughnut
+    const ctxCategoria = document.getElementById('categoriaChart').getContext('2d');
+    const categoriaChart = new Chart(ctxCategoria, {
+      type: 'doughnut',
+      data: {
+        labels: ['Moradia', 'Alimentação', 'Transporte', 'Lazer', 'Saúde', 'Educação'],
+        datasets: [{
+          data: [3200, 1400, 900, 750, 350, 270],
+          backgroundColor: [
+            '#FF3B30',
+            '#FF9500',
+            '#FFCC00',
+            '#34C759',
+            '#496BA4',
+            '#AF52DE',
+          ],
+          borderWidth: 0,
+        }],
+      },
+      options: {
+        responsive: true,
+        cutout: '65%',
+        plugins: {
+          legend: {
+            position: 'bottom',
+            labels: {
+              color: 'var(--color-secondary)',
+              font: {
+                family: 'Poppins',
+                weight: '500',
+                size: 14
+              },
+              padding: 20
+            }
+          },
+          tooltip: {
+            backgroundColor: 'var(--color-primary)',
+            titleColor: '#fff',
+            bodyColor: '#fff',
+            bodyFont: { family: 'Poppins', size: 13 }
+          }
+        }
+      }
+    });
+  </script>
+</body>
+
+</html>

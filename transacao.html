@@ -1,0 +1,633 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Koin – Finance Tracker | Transações</title>
+
+  <!-- Bootstrap 5 CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.5/font/bootstrap-icons.css" rel="stylesheet" />
+  <!-- Google Fonts: Poppins -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="shortcut icon" href="Gemini_Generated_Image_j8b22zj8b22zj8b2-removebg-preview (1).png"
+    type="image/x-icon" />
+  <style>
+    :root {
+      --bg-general: #F8F6F4;
+      --color-primary: #001742;
+      --color-secondary: #496BA4;
+      --text-secondary: #13213B;
+      --text-strong: #000000;
+    }
+
+    body {
+      background-color: var(--bg-general);
+      font-family: 'Poppins', sans-serif;
+      color: var(--text-strong);
+      margin: 0;
+      padding-top: 110px;
+    }
+
+    /* Navbar fixa superior */
+    .navbar {
+      background-color: var(--color-primary);
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.15);
+      padding: 0.65rem 1rem;
+      position: fixed;
+      top: 0;
+      width: 100%;
+      z-index: 1050;
+    }
+
+    .navbar-brand {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      color: white;
+      font-weight: 600;
+      user-select: none;
+      min-width: 85px;
+      line-height: 1;
+    }
+
+    .navbar-brand .logo-icon {
+      width: 38px;
+      height: 38px;
+      background: var(--color-secondary);
+      border-radius: 50%;
+      font-weight: 700;
+      font-size: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      letter-spacing: -1px;
+      font-family: monospace, sans-serif;
+      margin-bottom: 3px;
+      user-select: none;
+      box-shadow: 0 0 6px rgb(0 0 0 / 0.25);
+    }
+
+    .logo-icon img {
+      height: 40px;
+      width: auto;
+      object-fit: contain;
+      margin-right: 8px;
+      vertical-align: middle;
+    }
+
+    .navbar-brand .logo-text {
+      font-size: 1.1rem;
+      line-height: 1;
+      user-select: none;
+    }
+
+    .navbar-center {
+      position: absolute;
+      left: 50%;
+      top: 50%;
+      transform: translate(-50%, -50%);
+      display: flex;
+      gap: 1.6rem;
+      user-select: none;
+    }
+
+    .navbar-center a {
+      color: var(--color-secondary);
+      font-weight: 500;
+      font-size: 1rem;
+      padding-bottom: 8px;
+      text-decoration: none;
+      border-bottom: 3px solid transparent;
+      transition: border-color 0.3s;
+      white-space: nowrap;
+      user-select: none;
+    }
+
+    .navbar-center a.active,
+    .navbar-center a:hover {
+      color: white;
+      border-bottom-color: white;
+    }
+
+    .navbar-icons {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 1.4rem;
+    }
+
+    .navbar-icons button {
+      background: none;
+      border: none;
+      color: var(--color-secondary);
+      font-size: 1.25rem;
+      cursor: pointer;
+      transition: color 0.25s;
+      user-select: none;
+    }
+
+    .navbar-icons button:hover {
+      color: white;
+    }
+
+    .navbar-toggler {
+      border: none;
+      color: white;
+      font-size: 1.5rem;
+      user-select: none;
+    }
+
+    /* Conteúdo principal */
+    main.container {
+      max-width: 960px;
+      margin: 2rem auto 4rem;
+      padding: 0 15px;
+    }
+
+    main h1 {
+      font-weight: 700;
+      font-size: 2.8rem;
+      color: var(--text-strong);
+      margin-bottom: 0.2rem;
+      user-select: none;
+    }
+
+    main p.subtitle {
+      font-weight: 400;
+      font-size: 1.1rem;
+      color: var(--text-secondary);
+      user-select: none;
+      margin-top: 0;
+      margin-bottom: 2rem;
+    }
+
+    /* Tabela transações */
+    .table-wrapper {
+      background: white;
+      border-radius: 12px;
+      box-shadow: 0 6px 12px rgb(0 0 0 / 0.05);
+      padding: 1rem;
+      user-select: none;
+    }
+
+    table {
+      border-collapse: separate;
+      border-spacing: 0 12px;
+      font-weight: 400;
+      width: 100%;
+    }
+
+    thead tr th {
+      color: var(--color-secondary);
+      font-weight: 600;
+      font-size: 1rem;
+      padding-bottom: 12px;
+      border-bottom: 2px solid var(--bg-general);
+      user-select: none;
+    }
+
+    tbody tr {
+      background-color: #fefefe;
+      box-shadow: 0 2px 8px rgb(0 0 0 / 0.05);
+      border-radius: 10px;
+      transition: background-color 0.2s ease;
+      position: relative;
+    }
+
+    tbody tr:hover {
+      background-color: #f1f5ff;
+    }
+
+    tbody tr td {
+      padding: 14px 18px;
+      vertical-align: middle;
+      font-size: 0.95rem;
+      color: var(--text-strong);
+      font-weight: 500;
+      border: none;
+      position: relative;
+    }
+
+    /* Arredondar bordas primeiras/últimas células */
+    tbody tr td:first-child {
+      border-radius: 10px 0 0 10px;
+    }
+
+    tbody tr td:last-child {
+      border-radius: 0 10px 10px 0;
+      text-align: right;
+      padding-right: 45px;
+      /* espaço para botão excluir */
+    }
+
+    /* Tipo entrada/gasto colorido */
+    .tipo-entrada {
+      color: #4caf50;
+      font-weight: 700;
+    }
+
+    .tipo-gasto {
+      color: #e63946;
+      font-weight: 700;
+    }
+
+    /* Botão excluir na linha */
+    .btn-delete {
+      position: absolute;
+      top: 50%;
+      right: 12px;
+      transform: translateY(-50%);
+      background: transparent;
+      border: none;
+      color: #e63946;
+      font-size: 1.2rem;
+      cursor: pointer;
+      user-select: none;
+      transition: color 0.2s;
+    }
+
+    .btn-delete:hover {
+      color: #a02730;
+    }
+
+    /* Botão flutuante para adicionar transação */
+    .btn-add-transaction {
+      position: fixed;
+      bottom: 30px;
+      right: 30px;
+      background-color: var(--color-primary);
+      color: white;
+      border-radius: 50%;
+      width: 56px;
+      height: 56px;
+      font-size: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 6px 15px rgb(0 0 0 / 0.25);
+      border: none;
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+      z-index: 1080;
+    }
+
+    .btn-add-transaction:hover {
+      background-color: #00255f;
+    }
+
+    /* Modal ajustes */
+    .modal-header {
+      border-bottom: none;
+    }
+
+    .modal-footer {
+      border-top: none;
+    }
+
+    /* Responsividade */
+    @media (max-width: 991.98px) {
+      .navbar-center {
+        position: static;
+        transform: none;
+        gap: 1rem;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin-top: 0.3rem;
+        margin-bottom: 0.5rem;
+      }
+
+      .navbar-icons {
+        flex: 1 1 100%;
+        justify-content: center;
+        margin-top: 0.2rem;
+        gap: 1.2rem;
+      }
+
+      .navbar-brand {
+        flex-direction: row;
+        gap: 10px;
+        align-items: center;
+        min-width: auto;
+      }
+
+      .navbar-brand .logo-subtitle {
+        display: none;
+      }
+    }
+
+    @media (max-width: 575.98px) {
+      main h1 {
+        font-size: 2rem;
+      }
+
+      main p.subtitle {
+        font-size: 1rem;
+      }
+
+      .table-wrapper {
+        padding: 0.8rem;
+      }
+
+      tbody tr td {
+        padding: 10px 12px;
+        font-size: 0.85rem;
+      }
+
+      .btn-add-transaction {
+        width: 48px;
+        height: 48px;
+        font-size: 24px;
+        bottom: 20px;
+        right: 20px;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-dark">
+    <div class="container position-relative">
+      <!-- Logo -->
+      <a href="dashboard.html" class="navbar-brand">
+        <img class="logo-icon" src="Gemini_Generated_Image_j8b22zj8b22zj8b2-removebg-preview (1).png"
+          alt="Logotipo Koin" />
+        <div>
+          <div class="logo-text">Koin</div>
+        </div>
+      </a>
+
+      <!-- Toggler mobil -->
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarCollapse"
+        aria-controls="navbarCollapse" aria-expanded="false" aria-label="Alternar navegação">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+
+      <!-- Menu e Ícones -->
+      <div class="collapse navbar-collapse justify-content-center" id="navbarCollapse">
+        <!-- Menu centralizado -->
+        <div class="navbar-center">
+          <a href="dashboard.html">Dashboard</a>
+          <a href="#" class="active" aria-current="page">Transações</a>
+          <a href="relatorios.html">Relatórios</a>
+        </div>
+        <!-- Ícones à direita -->
+        <div class="navbar-icons ms-auto">
+          <button aria-label="Notificações" title="Notificações" type="button" data-bs-toggle="modal"
+            data-bs-target="#modalNotificacoes">
+            <i class="bi bi-bell-fill"></i>
+          </button>
+          <button aria-label="Configurações" title="Configurações" type="button">
+            <a href="configuracao.html">
+              <i class="bi bi-gear-fill"></i>
+            </a>
+          </button>
+          <button aria-label="Perfil" title="Perfil" type="button">
+            <a href="perifl.html">
+              <i class="bi bi-person-circle"></i>
+            </a>
+          </button>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Conteúdo principal Transações -->
+  <main class="container">
+    <h1>Transações</h1>
+    <p class="subtitle">Aqui você pode visualizar e gerenciar suas transações financeiras.</p>
+
+    <div class="table-wrapper">
+      <table class="table align-middle text-nowrap">
+        <thead>
+          <tr>
+            <th>Data</th>
+            <th>Descrição</th>
+            <th>Categoria</th>
+            <th>Tipo</th>
+            <th class="text-end">Valor</th>
+            <th></th>
+          </tr>
+        </thead>
+        <tbody id="transacoes-tbody">
+          <tr>
+            <td>05/06/2024</td>
+            <td>Mercado Super</td>
+            <td>Alimentação</td>
+            <td><span class="tipo-gasto">Gasto</span></td>
+            <td class="text-end text-danger">R$ 150,00</td>
+            <td><button class="btn-delete" title="Excluir transação" type="button"><i
+                  class="bi bi-trash-fill"></i></button></td>
+          </tr>
+          <tr>
+            <td>04/06/2024</td>
+            <td>Salário</td>
+            <td>Renda</td>
+            <td><span class="tipo-entrada">Entrada</span></td>
+            <td class="text-end text-success">R$ 3.200,00</td>
+            <td><button class="btn-delete" title="Excluir transação" type="button"><i
+                  class="bi bi-trash-fill"></i></button></td>
+          </tr>
+          <tr>
+            <td>02/06/2024</td>
+            <td>Transporte Uber</td>
+            <td>Transporte</td>
+            <td><span class="tipo-gasto">Gasto</span></td>
+            <td class="text-end text-danger">R$ 45,60</td>
+            <td><button class="btn-delete" title="Excluir transação" type="button"><i
+                  class="bi bi-trash-fill"></i></button></td>
+          </tr>
+          <tr>
+            <td>01/06/2024</td>
+            <td>Pagamento freelance</td>
+            <td>Renda</td>
+            <td><span class="tipo-entrada">Entrada</span></td>
+            <td class="text-end text-success">R$ 750,00</td>
+            <td><button class="btn-delete" title="Excluir transação" type="button"><i
+                  class="bi bi-trash-fill"></i></button></td>
+          </tr>
+          <tr>
+            <td>30/05/2024</td>
+            <td>Conta de luz</td>
+            <td>Moradia</td>
+            <td><span class="tipo-gasto">Gasto</span></td>
+            <td class="text-end text-danger">R$ 120,00</td>
+            <td><button class="btn-delete" title="Excluir transação" type="button"><i
+                  class="bi bi-trash-fill"></i></button></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </main>
+
+  <!-- Botão flutuante para adicionar transação -->
+  <button type="button" class="btn-add-transaction" aria-label="Adicionar Transação" title="Adicionar Transação"
+    data-bs-toggle="modal" data-bs-target="#modalAddTransaction">
+    <i class="bi bi-plus-lg"></i>
+  </button>
+
+  <!-- Modal Adicionar Transação -->
+  <div class="modal fade" id="modalAddTransaction" tabindex="-1" aria-labelledby="modalAddTransactionLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+      <form id="formAddTransaction" class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalAddTransactionLabel">Adicionar Nova Transação</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <div class="mb-3">
+            <label for="dataTransacao" class="form-label">Data</label>
+            <input type="date" class="form-control" id="dataTransacao" required />
+          </div>
+          <div class="mb-3">
+            <label for="descricaoTransacao" class="form-label">Descrição</label>
+            <input type="text" class="form-control" id="descricaoTransacao" required />
+          </div>
+          <div class="mb-3">
+            <label for="categoriaTransacao" class="form-label">Categoria</label>
+            <input type="text" class="form-control" id="categoriaTransacao" required />
+          </div>
+          <div class="mb-3">
+            <label for="tipoTransacao" class="form-label">Tipo</label>
+            <select id="tipoTransacao" class="form-select" required>
+              <option value="" disabled selected>Escolha o tipo</option>
+              <option value="entrada">Entrada</option>
+              <option value="gasto">Gasto</option>
+            </select>
+          </div>
+          <div class="mb-3">
+            <label for="valorTransacao" class="form-label">Valor (R$)</label>
+            <input type="number" step="0.01" min="0" class="form-control" id="valorTransacao" required />
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Cancelar</button>
+          <button type="submit" class="btn btn-primary">Adicionar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Modal Notificações -->
+  <div class="modal fade" id="modalNotificacoes" tabindex="-1" aria-labelledby="modalNotificacoesLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-scrollable modal-dialog-centered">
+      <div class="modal-content">
+        <div class="modal-header">
+          <h5 class="modal-title" id="modalNotificacoesLabel">Notificações</h5>
+          <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Fechar"></button>
+        </div>
+        <div class="modal-body">
+          <ul class="list-group list-group-flush">
+            <li class="list-group-item"><i class="bi bi-bell me-2" style="color: var(--color-primary);"></i> Nova
+              transação adicionada com sucesso.</li>
+            <li class="list-group-item"><i class="bi bi-bell me-2" style="color: var(--color-primary);"></i> Seu saldo
+              foi atualizado.</li>
+            <li class="list-group-item"><i class="bi bi-bell me-2" style="color: var(--color-primary);"></i> Atualização
+              de segurança concluída.</li>
+            <li class="list-group-item"><i class="bi bi-bell me-2" style="color: var(--color-primary);"></i> Lembrete:
+              revise suas metas mensais.</li>
+          </ul>
+        </div>
+        <div class="modal-footer">
+          <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Fechar</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Bootstrap JS Bundle -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+  <script>
+    // Função para excluir uma linha da tabela
+    document.getElementById('transacoes-tbody').addEventListener('click', function (e) {
+      if (e.target.closest('.btn-delete')) {
+        const btn = e.target.closest('.btn-delete');
+        const row = btn.closest('tr');
+        row.remove();
+      }
+    });
+
+    // Adicionar transação via modal
+    const formAddTransaction = document.getElementById('formAddTransaction');
+    formAddTransaction.addEventListener('submit', function (e) {
+      e.preventDefault();
+
+      // Obter valores dos inputs
+      const data = document.getElementById('dataTransacao').value;
+      const descricao = document.getElementById('descricaoTransacao').value.trim();
+      const categoria = document.getElementById('categoriaTransacao').value.trim();
+      const tipo = document.getElementById('tipoTransacao').value;
+      const valor = parseFloat(document.getElementById('valorTransacao').value).toFixed(2);
+
+      if (!data || !descricao || !categoria || !tipo || isNaN(valor) || valor <= 0) {
+        alert('Por favor, preencha todos os campos corretamente.');
+        return;
+      }
+
+      // Criar elementos para a nova linha
+      const tbody = document.getElementById('transacoes-tbody');
+      const tr = document.createElement('tr');
+
+      // Data
+      const tdData = document.createElement('td');
+      tdData.textContent = new Date(data).toLocaleDateString('pt-BR');
+      tr.appendChild(tdData);
+
+      // Descrição
+      const tdDesc = document.createElement('td');
+      tdDesc.textContent = descricao;
+      tr.appendChild(tdDesc);
+
+      // Categoria
+      const tdCat = document.createElement('td');
+      tdCat.textContent = categoria;
+      tr.appendChild(tdCat);
+
+      // Tipo
+      const tdTipo = document.createElement('td');
+      const spanTipo = document.createElement('span');
+      spanTipo.textContent = tipo === 'entrada' ? 'Entrada' : 'Gasto';
+      spanTipo.className = tipo === 'entrada' ? 'tipo-entrada' : 'tipo-gasto';
+      tdTipo.appendChild(spanTipo);
+      tr.appendChild(tdTipo);
+
+      // Valor
+      const tdValor = document.createElement('td');
+      tdValor.className = 'text-end';
+      tdValor.textContent = `R$ ${valor.replace('.', ',')}`;
+      tdValor.classList.add(tipo === 'entrada' ? 'text-success' : 'text-danger');
+      tr.appendChild(tdValor);
+
+      // Botão excluir
+      const tdDelete = document.createElement('td');
+      tdDelete.className = "position-relative";
+      const btnDelete = document.createElement('button');
+      btnDelete.type = 'button';
+      btnDelete.className = 'btn-delete';
+      btnDelete.title = 'Excluir transação';
+      btnDelete.innerHTML = '<i class="bi bi-trash-fill"></i>';
+      tdDelete.appendChild(btnDelete);
+      tr.appendChild(tdDelete);
+
+      // Adicionar linha na tabela
+      tbody.appendChild(tr);
+
+      // Fechar modal
+      const modalEl = document.getElementById('modalAddTransaction');
+      const modal = bootstrap.Modal.getInstance(modalEl);
+      modal.hide();
+
+      // Resetar formulário
+      formAddTransaction.reset();
+    });
+  </script>
+</body>
+
+</html>
